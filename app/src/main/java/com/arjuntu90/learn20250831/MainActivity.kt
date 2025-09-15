@@ -6,9 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,16 +54,22 @@ fun VersesScreen(modifier: Modifier = Modifier, mainViewModel: MainViewModel = v
                 Text(text = "Loading...")
             }
         }
+        !verses.value.isNullOrEmpty() -> {
+            LazyColumn(modifier = modifier.padding(vertical = 8.dp)) {
+                items(verses.value!!) { verse ->
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    ) {
+                        Text(text = verse.text, modifier = Modifier.padding(16.dp))
+                    }
+                }
+            }
+        }
         error.value != null -> {
             Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(text = "Error: ${error.value}")
-            }
-        }
-        !verses.value.isNullOrEmpty() -> {
-            LazyRow(modifier = modifier) {
-                items(verses.value!!) { verse ->
-                    Text(text = verse.text, modifier = Modifier.padding(horizontal = 8.dp))
-                }
             }
         }
     }
