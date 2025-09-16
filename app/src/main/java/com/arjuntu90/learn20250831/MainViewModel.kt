@@ -5,14 +5,17 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
 import java.util.*
+import javax.inject.Inject
 
 private const val TAG = "MainViewModel"
 
-class MainViewModel : ViewModel() {
+@HiltViewModel
+class MainViewModel @Inject constructor(private val apiService: ApiService) : ViewModel() {
     private val _verses = MutableLiveData<List<Verse>>()
     val verses: LiveData<List<Verse>> = _verses
 
@@ -26,48 +29,57 @@ class MainViewModel : ViewModel() {
         viewModelScope.launch {
             _isLoading.value = true
             _error.value = null
-            val verses = mutableListOf<Verse>()
+            val versesList = mutableListOf<Verse>()
+            val errorMessages = mutableListOf<String>()
+
             try {
                 val deferredResults = (1..30).map { i ->
                     async {
-                        val formatedNumber = String
+                        val formattedNumber = String
                             .format(Locale.getDefault(), "%02d", i)
                         try {
-                            val response = RetrofitInstance.api
-                                .getVerses("John+3:${formatedNumber}")
+                            val response = apiService.getVerses("John+3:$formattedNumber")
                             if (response.isSuccessful) {
-                                Log.e(TAG, "Success fetching verse $formatedNumber")
-                                response.body()?.verses
-                                    ?.map { verse -> verse.copy(text = "$formatedNumber $verse") } ?: emptyList()
+                                Log.d(TAG, "Success fetching verse $formattedNumber")
+                                response.body()?.verses?.map {
+                                    verse -> verse.copy(text = "$formattedNumber ${verse.text}")
+                                } ?: emptyList()
                             } else {
-                                Log.e(TAG, "API Error: fetching verse $formatedNumber")
-                                _error.value =
-                                    "${response.code()} API Error:fetching verse " +
-                                            "$formatedNumber ${response.message()}"
-                                emptyList()
+                                val errorMsg = "${response.code()} API Error: fetching verse " +
+                                        "$formattedNumber ${response.message()}"
+                                Log.e(TAG, errorMsg)
+                                errorMessages.add(errorMsg)
+                                emptyList<Verse>()
                             }
                         } catch (e: Exception) {
-                            Log.e(
-                                TAG,
-                                "Exception: in fetching verse $formatedNumber ${e.message}"
-                            )
-                            _error.value =
-                                "Exception: in fetching verse $formatedNumber ${e.message}"
-                            emptyList()
+                            val errorMsg =
+                                "Exception: in fetching verse $formattedNumber ${e.message}"
+                            Log.e(TAG, errorMsg, e)
+                            errorMessages.add(errorMsg)
+                            emptyList<Verse>()
                         }
                     }
                 }
-                verses.addAll(deferredResults.awaitAll().flatten())
-                if (verses.isEmpty()) {
-                    _error.value = "No verses found"
+                versesList.addAll(deferredResults.awaitAll().flatten())
+
+                if (versesList.isEmpty() && errorMessages.isNotEmpty()) {
+                    _error.value = errorMessages.joinToString("\n")
+                } else if (versesList.isEmpty()) {
+                    _error.value = "No verses found and no specific errors reported."
                 } else {
-                    _verses.value = verses
+                    _verses.value = versesList
+                    if (errorMessages.isNotEmpty()) {
+                        _error.value = "Partial success. Errors: \n" +
+                                errorMessages.joinToString("\n")
+                    } else {
+                        _error.value = null
+                    }
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "Overall Exception: ${e.message}")
+                Log.e(TAG, "Overall Exception: ${e.message}", e)
                 _error.value = "Overall Exception: ${e.message}"
             } finally {
-                Log.e(TAG, "finally block")
+                Log.d(TAG, "fetchVerse finished")
                 _isLoading.value = false
             }
         }

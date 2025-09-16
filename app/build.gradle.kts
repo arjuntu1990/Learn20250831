@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.hilt.gradle.plugin)
+    kotlin("kapt")
 }
 
 android {
@@ -58,6 +60,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     implementation(libs.androidx.runtime.livedata)
+
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.compiler)
 
 
 
