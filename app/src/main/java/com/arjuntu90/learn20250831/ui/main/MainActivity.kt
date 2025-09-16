@@ -1,4 +1,4 @@
-package com.arjuntu90.learn20250831
+package com.arjuntu90.learn20250831.ui.main
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

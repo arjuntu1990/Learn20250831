@@ -1,4 +1,4 @@
-package com.arjuntu90.learn20250831
+package com.arjuntu90.learn20250831.data
 
 import com.google.gson.annotations.SerializedName
 

@@ -1,4 +1,4 @@
-package com.arjuntu90.learn20250831
+package com.arjuntu90.learn20250831.data
 
 import retrofit2.Response
 import retrofit2.http.GET

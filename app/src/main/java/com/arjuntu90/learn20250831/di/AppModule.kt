@@ -1,5 +1,6 @@
-package com.arjuntu90.learn20250831
+package com.arjuntu90.learn20250831.di
 
+import com.arjuntu90.learn20250831.data.ApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

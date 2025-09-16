@@ -1,10 +1,12 @@
-package com.arjuntu90.learn20250831
+package com.arjuntu90.learn20250831.ui.main
 
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.arjuntu90.learn20250831.data.ApiService
+import com.arjuntu90.learn20250831.data.Verse
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
