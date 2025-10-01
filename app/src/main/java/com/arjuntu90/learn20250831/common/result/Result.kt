@@ -1,5 +1,6 @@
 package com.arjuntu90.learn20250831.common.result
 
+import com.arjuntu90.learn20250831.common.AppConstants
 import com.arjuntu90.learn20250831.common.exception.AppException
 import com.arjuntu90.learn20250831.common.exception.AppInternalException
 
@@ -21,3 +22,6 @@ sealed class Result<out R> {
         }
     }
 }
+
+fun throwAppException(): Nothing =
+    throw AppException(AppConstants.UNKNOWN_ERROR)

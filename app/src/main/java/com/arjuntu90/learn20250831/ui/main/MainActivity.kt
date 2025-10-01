@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             Learn20250831Theme {
                 Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    VersesScreen(
+                    TranslationsScreen(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -41,13 +41,13 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun VersesScreen(modifier: Modifier = Modifier, mainViewModel: MainViewModel = viewModel()) {
-    val verses = mainViewModel.verses.observeAsState()
+fun TranslationsScreen(modifier: Modifier = Modifier, mainViewModel: MainViewModel = viewModel()) {
+    val translations = mainViewModel.translations.observeAsState()
     val isLoading = mainViewModel.isLoading.observeAsState()
     val error = mainViewModel.error.observeAsState()
 
     LaunchedEffect(key1 = Unit) {
-        mainViewModel.fetchVerse()
+        mainViewModel.getTranslations()
     }
 
     when {
@@ -56,15 +56,15 @@ fun VersesScreen(modifier: Modifier = Modifier, mainViewModel: MainViewModel = v
                 Text(text = "Loading...")
             }
         }
-        !verses.value.isNullOrEmpty() -> {
+        !translations.value.isNullOrEmpty() -> {
             LazyColumn(modifier = modifier.padding(vertical = 8.dp)) {
-                items(verses.value!!) { verse ->
+                items(translations.value!!) { translation ->
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     ) {
-                        Text(text = verse.text, modifier = Modifier.padding(16.dp))
+                        Text(text = translation.name, modifier = Modifier.padding(16.dp))
                     }
                 }
             }

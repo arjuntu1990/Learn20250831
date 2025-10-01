@@ -2,6 +2,10 @@ package com.arjuntu90.learn20250831.data
 
 import com.google.gson.annotations.SerializedName
 
+data class Translations(val translations: List<Translation>)
+
+data class Translation(val identifier: String, val name: String, val language: String)
+
 data class BibleVerseResponse(
     @SerializedName("reference") val reference: String,
     @SerializedName("verses") val verses: List<Verse>,
