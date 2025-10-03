@@ -14,12 +14,15 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.arjuntu90.learn20250831.ui.main.MainViewModel
 
 
 @Composable
-fun TranslationsScreen(modifier: Modifier = Modifier, mainViewModel: MainViewModel = viewModel()) {
+fun TranslationsScreen(
+    modifier: Modifier = Modifier,
+    mainViewModel: MainViewModel = hiltViewModel()
+) {
     val translations = mainViewModel.translations.observeAsState()
     val isLoading = mainViewModel.isLoading.observeAsState()
     val error = mainViewModel.error.observeAsState()
@@ -34,6 +37,7 @@ fun TranslationsScreen(modifier: Modifier = Modifier, mainViewModel: MainViewMod
                 Text(text = "Loading...")
             }
         }
+
         !translations.value.isNullOrEmpty() -> {
             LazyColumn(modifier = modifier.padding(vertical = 8.dp)) {
                 items(translations.value!!) { translation ->
@@ -50,6 +54,7 @@ fun TranslationsScreen(modifier: Modifier = Modifier, mainViewModel: MainViewMod
                 }
             }
         }
+
         error.value != null -> {
             Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(text = "Error: ${error.value}")
