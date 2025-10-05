@@ -22,3 +22,7 @@ data class Verse(
     @SerializedName("verse") val verse: Int,
     @SerializedName("text") val text: String
 )
+
+data class Book(val id: String, val name: String, val url: String)
+
+data class Books(val translation: Translation, val books: List<Book>)

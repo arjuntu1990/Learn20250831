@@ -1,64 +1,47 @@
 package com.arjuntu90.learn20250831.ui.features
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import com.arjuntu90.learn20250831.ui.main.MainViewModel
-
+import com.arjuntu90.learn20250831.R
+import com.arjuntu90.learn20250831.data.Translation
+import com.arjuntu90.learn20250831.ui.AppListItem
+import com.arjuntu90.learn20250831.ui.MessageScreen
+import com.arjuntu90.learn20250831.ui.main.TranslationsViewModel
 
 @Composable
 fun TranslationsScreen(
+    onTranslationClick: (Translation) -> Unit,
     modifier: Modifier = Modifier,
-    mainViewModel: MainViewModel = hiltViewModel()
+    translationsViewModel: TranslationsViewModel = hiltViewModel()
 ) {
-    val translations = mainViewModel.translations.observeAsState()
-    val isLoading = mainViewModel.isLoading.observeAsState()
-    val error = mainViewModel.error.observeAsState()
-
-    LaunchedEffect(key1 = Unit) {
-        mainViewModel.getTranslations()
-    }
+    val translations = translationsViewModel.translations.observeAsState()
+    val isLoading = translationsViewModel.isLoading.observeAsState()
+    val error = translationsViewModel.error.observeAsState()
 
     when {
         isLoading.value == true -> {
-            Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Loading...")
-            }
+            MessageScreen(stringResource(R.string.loading), modifier)
         }
 
         !translations.value.isNullOrEmpty() -> {
             LazyColumn(modifier = modifier.padding(vertical = 8.dp)) {
                 items(translations.value!!) { translation ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        onClick = {
-
-                        }
-                    ) {
-                        Text(text = translation.name, modifier = Modifier.padding(16.dp))
-                    }
+                    AppListItem(translation.name, {
+                        onTranslationClick(translation)
+                    })
                 }
             }
         }
 
         error.value != null -> {
-            Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(text = "Error: ${error.value}")
-            }
+            MessageScreen("Error: ${error.value}", modifier)
         }
     }
 }

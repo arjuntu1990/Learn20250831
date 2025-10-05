@@ -2,18 +2,23 @@ package com.arjuntu90.learn20250831.ui.main
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.arjuntu90.learn20250831.common.result.Result
-import com.arjuntu90.learn20250831.data.Translation
-import com.arjuntu90.learn20250831.domain.translations.TranslationsUseCase
+import com.arjuntu90.learn20250831.common.result.throwAppException
+import com.arjuntu90.learn20250831.data.Book
+import com.arjuntu90.learn20250831.domain.BooksUseCase
+import com.arjuntu90.learn20250831.ui.TRANSLATION_ID
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class MainViewModel @Inject constructor(
-    private val translationsUseCase: TranslationsUseCase
+class BooksViewModel @Inject constructor(
+    private val booksUseCase: BooksUseCase,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val _isLoading = MutableLiveData<Boolean>()
@@ -22,16 +27,23 @@ class MainViewModel @Inject constructor(
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> = _error
 
-    private val _translations = MutableLiveData<List<Translation>>()
-    val translations: LiveData<List<Translation>> = _translations
+    private val _books = MutableLiveData<List<Book>>()
+    val books: LiveData<List<Book>> = _books
 
-    fun getTranslations() {
+    init {
+        savedStateHandle.get<String>(TRANSLATION_ID)?.let {
+            getBooks(it)
+        }
+    }
+
+    private fun getBooks(translationName: String) {
         _isLoading.postValue(true)
         viewModelScope.launch {
-            when (val result = translationsUseCase(Unit)) {
+            delay(1000)
+            when (val result = booksUseCase(translationName)) {
                 is Result.Success -> {
+                    _books.value = result.data
                     _isLoading.postValue(false)
-                    _translations.value = result.data
                 }
 
                 is Result.Error -> {
@@ -39,9 +51,7 @@ class MainViewModel @Inject constructor(
                     _error.postValue(result.exception.message)
                 }
 
-                Result.Loading -> {
-
-                }
+                Result.Loading -> throwAppException()
             }
         }
     }

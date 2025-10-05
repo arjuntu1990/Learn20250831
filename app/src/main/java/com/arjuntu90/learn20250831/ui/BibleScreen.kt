@@ -16,12 +16,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.arjuntu90.learn20250831.R
+import com.arjuntu90.learn20250831.ui.features.BooksScreen
 import com.arjuntu90.learn20250831.ui.features.TranslationsScreen
+
+const val TRANSLATION_ID = "translationId"
 
 enum class BibleScreen {
     Translations,
@@ -40,7 +45,7 @@ fun BibleAppBar(
 ) {
     TopAppBar(
         title = { Text(currentScreen) },
-        colors = TopAppBarDefaults.mediumTopAppBarColors(MaterialTheme.colorScheme.primaryContainer),
+        colors = TopAppBarDefaults.topAppBarColors(MaterialTheme.colorScheme.primaryContainer),
         modifier = modifier,
         navigationIcon = {
             if (canNavigateBack) {
@@ -60,7 +65,8 @@ fun BibleApp(
     navController: NavHostController = rememberNavController()
 ) {
     val currentScreen by navController.currentBackStackEntryAsState()
-    val currentScreenName = currentScreen?.destination?.route ?: BibleScreen.Translations.name
+    val currentScreenName =
+        currentScreen?.destination?.route?.substringBefore("/") ?: BibleScreen.Translations.name
 
     Scaffold(
         topBar = {
@@ -78,7 +84,16 @@ fun BibleApp(
             Modifier.padding(innerPadding)
         ) {
             composable(BibleScreen.Translations.name) {
-                TranslationsScreen()
+                TranslationsScreen({ translation ->
+                    navController.navigate("${BibleScreen.Books.name}/${translation.identifier}")
+                })
+            }
+
+            composable(
+                route = "${BibleScreen.Books.name}/{$TRANSLATION_ID}",
+                arguments = listOf(navArgument(TRANSLATION_ID) { type = NavType.StringType })
+            ) {
+                BooksScreen({})
             }
         }
     }
