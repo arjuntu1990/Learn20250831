@@ -27,7 +27,7 @@ fun BooksScreen(
 
         !books.value.isNullOrEmpty() -> {
             LazyColumn(modifier = modifier) {
-                items(books.value!!) { book ->
+                items(books.value.orEmpty()) { book ->
                     AppListItem(book.name, { onBookClicked(book.id) })
                 }
             }

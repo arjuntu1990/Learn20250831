@@ -11,16 +11,14 @@ import java.nio.channels.UnresolvedAddressException
 abstract class RemoteDataHandler {
     suspend inline fun <reified T> execute(call: suspend () -> Response<T>): Result<T> {
         return try {
-            val response = call.invoke()
+            val response = call()
             if (response.isSuccessful) {
                 val responseBody = response.body()
                 if (responseBody != null) {
                     Result.Success(responseBody)
                 } else {
                     Result.Error.RecoverableError(
-                        AppInternalException(
-                            AppConstants.UNKNOWN_ERROR
-                        )
+                        AppInternalException(AppConstants.UNKNOWN_ERROR)
                     )
                 }
             } else {

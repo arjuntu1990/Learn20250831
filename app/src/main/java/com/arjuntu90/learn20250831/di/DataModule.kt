@@ -1,6 +1,6 @@
 package com.arjuntu90.learn20250831.di
 
-import com.arjuntu90.learn20250831.data.RetrofitBibleNetwork
+import com.arjuntu90.learn20250831.network.RetrofitBibleNetwork
 import com.arjuntu90.learn20250831.data.books.BooksRepository
 import com.arjuntu90.learn20250831.data.books.DefaultBooksRepository
 import com.arjuntu90.learn20250831.data.translations.DefaultTranslationsRepository
