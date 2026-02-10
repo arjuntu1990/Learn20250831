@@ -1,9 +1,9 @@
 package com.arjuntu90.learn20250831.network.source
 
 import com.arjuntu90.learn20250831.common.result.Result
-import com.arjuntu90.learn20250831.data.BibleVerseResponse
-import com.arjuntu90.learn20250831.data.Books
-import com.arjuntu90.learn20250831.data.Translations
+import com.arjuntu90.learn20250831.domain.BibleVerseResponse
+import com.arjuntu90.learn20250831.domain.Books
+import com.arjuntu90.learn20250831.domain.Translations
 
 interface BibleDataSource {
     suspend fun getTranslations(): Result<Translations>

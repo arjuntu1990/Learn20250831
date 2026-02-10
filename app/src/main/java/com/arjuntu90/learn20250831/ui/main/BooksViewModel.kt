@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.arjuntu90.learn20250831.common.result.Result
 import com.arjuntu90.learn20250831.common.result.throwAppException
-import com.arjuntu90.learn20250831.data.Book
+import com.arjuntu90.learn20250831.domain.Book
 import com.arjuntu90.learn20250831.domain.BooksUseCase
 import com.arjuntu90.learn20250831.ui.TRANSLATION_ID
 import dagger.hilt.android.lifecycle.HiltViewModel

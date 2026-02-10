@@ -1,10 +1,10 @@
 package com.arjuntu90.learn20250831.di
 
 import com.arjuntu90.learn20250831.network.RetrofitBibleNetwork
-import com.arjuntu90.learn20250831.data.books.BooksRepository
+import com.arjuntu90.learn20250831.domain.BooksRepository
 import com.arjuntu90.learn20250831.data.books.DefaultBooksRepository
 import com.arjuntu90.learn20250831.data.translations.DefaultTranslationsRepository
-import com.arjuntu90.learn20250831.data.translations.TranslationsRepository
+import com.arjuntu90.learn20250831.domain.TranslationsRepository
 import com.arjuntu90.learn20250831.network.source.BibleDataSource
 import dagger.Binds
 import dagger.Module

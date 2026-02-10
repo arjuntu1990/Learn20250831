@@ -6,8 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.arjuntu90.learn20250831.common.result.Result
 import com.arjuntu90.learn20250831.common.result.throwAppException
-import com.arjuntu90.learn20250831.data.Translation
-import com.arjuntu90.learn20250831.domain.translations.TranslationsUseCase
+import com.arjuntu90.learn20250831.domain.Translation
+import com.arjuntu90.learn20250831.domain.TranslationsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject

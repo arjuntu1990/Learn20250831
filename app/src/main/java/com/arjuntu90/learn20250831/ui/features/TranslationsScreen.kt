@@ -10,7 +10,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.arjuntu90.learn20250831.R
-import com.arjuntu90.learn20250831.data.Translation
+import com.arjuntu90.learn20250831.domain.Translation
 import com.arjuntu90.learn20250831.ui.AppListItem
 import com.arjuntu90.learn20250831.ui.MessageScreen
 import com.arjuntu90.learn20250831.ui.main.TranslationsViewModel

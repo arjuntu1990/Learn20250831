@@ -1,12 +1,10 @@
-package com.arjuntu90.learn20250831.domain.translations
+package com.arjuntu90.learn20250831.domain
 
 import com.arjuntu90.learn20250831.common.result.Result
 import com.arjuntu90.learn20250831.common.result.throwAppException
-import com.arjuntu90.learn20250831.data.Translation
-import com.arjuntu90.learn20250831.data.translations.TranslationsRepository
+import com.arjuntu90.learn20250831.domain.TranslationsRepository
 import com.arjuntu90.learn20250831.di.AppDispatchers
 import com.arjuntu90.learn20250831.di.Dispatcher
-import com.arjuntu90.learn20250831.domain.UseCase
 import kotlinx.coroutines.CoroutineDispatcher
 import javax.inject.Inject
 
