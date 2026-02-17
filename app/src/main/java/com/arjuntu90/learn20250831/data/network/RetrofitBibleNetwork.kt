@@ -1,11 +1,11 @@
-package com.arjuntu90.learn20250831.network
+package com.arjuntu90.learn20250831.data.network
 
 import com.arjuntu90.learn20250831.common.AppConstants.BASE_URL
 import com.arjuntu90.learn20250831.common.result.Result
-import com.arjuntu90.learn20250831.domain.BibleVerseResponse
+import com.arjuntu90.learn20250831.data.BibleVerseResponse
 import com.arjuntu90.learn20250831.domain.Books
 import com.arjuntu90.learn20250831.domain.Translations
-import com.arjuntu90.learn20250831.network.source.BibleDataSource
+import com.arjuntu90.learn20250831.data.network.source.BibleDataSource
 import okhttp3.OkHttpClient
 import retrofit2.Response
 import retrofit2.Retrofit

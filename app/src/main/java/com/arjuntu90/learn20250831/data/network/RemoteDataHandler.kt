@@ -1,4 +1,4 @@
-package com.arjuntu90.learn20250831.network
+package com.arjuntu90.learn20250831.data.network
 
 import com.arjuntu90.learn20250831.common.AppConstants
 import com.arjuntu90.learn20250831.common.exception.AppException

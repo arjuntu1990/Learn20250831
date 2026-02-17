@@ -1,10 +1,6 @@
-package com.arjuntu90.learn20250831.domain
+package com.arjuntu90.learn20250831.data
 
 import com.google.gson.annotations.SerializedName
-
-data class Translations(val translations: List<Translation>)
-
-data class Translation(val identifier: String, val name: String, val language: String)
 
 data class BibleVerseResponse(
     @SerializedName("reference") val reference: String,
@@ -22,7 +18,3 @@ data class Verse(
     @SerializedName("verse") val verse: Int,
     @SerializedName("text") val text: String
 )
-
-data class Book(val id: String, val name: String, val url: String)
-
-data class Books(val translation: Translation, val books: List<Book>)
