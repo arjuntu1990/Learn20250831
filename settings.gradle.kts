@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Learn20250831"
 include(":app")
+include(":feature")
