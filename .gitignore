@@ -1,15 +1,59 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.a_
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+build/
+
+# Gradle files
+.gradle/
+.gradletasknamecache
+.project-task-cache
+.gradle-unsecured/
+
+# Other
+*.jar
+*.keystore
+*.jks
+
+# Local configuration files
 local.properties
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/libraries
+
+# Android Studio files
+.idea/caches
+.idea/modules.xml
+.idea/runConfigurations
+.idea/navEditor.xml
+.idea/vcs.xml
+.idea/codeStyles/Project.xml
+
+# Log files
+*.log
+
+# Proguard folder
+proguard/
+
+# Cpp files
+.cxx/
+
+# ds store
+.DS_Store
+
+# captured screenshots
+captures/
