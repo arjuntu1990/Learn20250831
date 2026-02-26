@@ -22,11 +22,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.arjuntu90.books.BooksScreen
 import com.arjuntu90.learn20250831.R
-import com.arjuntu90.learn20250831.ui.features.BooksScreen
-import com.arjuntu90.learn20250831.ui.features.TranslationsScreen
-
-const val TRANSLATION_ID = "translationId"
+import com.arjuntu90.model.TRANSLATION_ID
+import com.arjuntu90.translations.TranslationsScreen
 
 enum class BibleScreen {
     Translations,

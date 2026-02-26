@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Learn20250831">
         <activity
-            android:name=".ui.main.MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.Learn20250831">
             <intent-filter>
