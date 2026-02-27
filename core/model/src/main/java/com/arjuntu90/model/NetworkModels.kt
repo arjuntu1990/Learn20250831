@@ -1,4 +1,4 @@
-package com.arjuntu90.network
+package com.arjuntu90.model
 
 import com.google.gson.annotations.SerializedName
 
