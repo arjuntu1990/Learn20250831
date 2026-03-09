@@ -14,7 +14,7 @@ import kotlin.collections.orEmpty
 
 @Composable
 fun BooksScreen(
-    onBookClicked: (String) -> Unit,
+    onBookClicked: (String, String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: BooksViewModel = hiltViewModel<BooksViewModel>()
 ) {
@@ -28,7 +28,7 @@ fun BooksScreen(
         !books.value.isNullOrEmpty() -> {
             LazyColumn(modifier = modifier) {
                 items(books.value.orEmpty()) { book ->
-                    AppListItem(book.name, { onBookClicked(book.id) })
+                    AppListItem(book.name) { onBookClicked(viewModel.translationId, book.id) }
                 }
             }
         }

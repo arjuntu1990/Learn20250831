@@ -8,8 +8,8 @@ import javax.inject.Inject
 import com.arjuntu90.model.Result
 
 class TranslationsUseCase @Inject constructor(
-    private val translationsRepository: TranslationsRepository,
-    @Dispatcher(AppDispatchers.IO) coroutineDispatcher: CoroutineDispatcher
+    @Dispatcher(AppDispatchers.IO) coroutineDispatcher: CoroutineDispatcher,
+    private val translationsRepository: TranslationsRepository
 ) : UseCase<Unit, List<Translation>>(coroutineDispatcher) {
     override suspend fun execute(parameters: Unit): List<Translation> {
         return when (val result = translationsRepository.availableTranslations()) {

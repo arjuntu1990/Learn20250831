@@ -3,6 +3,8 @@ package com.arjuntu90.network
 import com.arjuntu90.model.BASE_URL
 import com.arjuntu90.model.BibleVerseResponse
 import com.arjuntu90.model.Books
+import com.arjuntu90.model.Chapter
+import com.arjuntu90.model.Chapters
 import com.arjuntu90.model.Translations
 import okhttp3.OkHttpClient
 import retrofit2.Response
@@ -18,8 +20,14 @@ private interface BibleNetworkApi {
     @GET("/data")
     suspend fun getTranslations(): Response<Translations>
 
-    @GET("/data/{translationName}")
-    suspend fun getBooks(@Path("translationName") translationName: String): Response<Books>
+    @GET("/data/{translation}")
+    suspend fun getBooks(@Path("translation") translation: String): Response<Books>
+
+    @GET("/data/{translation}/{book}")
+    suspend fun getChapters(
+        @Path("translation") translation: String,
+        @Path("book") book: String
+    ) : Response<Chapters>
 
     @GET("/{verse}?translation=asv")
     suspend fun getVerses(@Path("verse") verse: String = "John+3:16"):
@@ -42,8 +50,15 @@ class RetrofitBibleNetwork @Inject constructor(
         return execute { networkApi.getTranslations() }
     }
 
-    override suspend fun getBooks(translationName: String): Result<Books> {
-        return execute { networkApi.getBooks(translationName) }
+    override suspend fun getBooks(translation: String): Result<Books> {
+        return execute { networkApi.getBooks(translation) }
+    }
+
+    override suspend fun getChapters(
+        translation: String,
+        book: String
+    ): Result<Chapters> {
+        return execute { networkApi.getChapters(translation, book) }
     }
 
     override suspend fun getVerses(): Result<BibleVerseResponse> {

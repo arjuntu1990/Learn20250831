@@ -23,7 +23,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.arjuntu90.books.BooksScreen
+import com.arjuntu90.chapters.ChaptersScreen
 import com.arjuntu90.learn20250831.R
+import com.arjuntu90.model.BOOK_ID
 import com.arjuntu90.model.TRANSLATION_ID
 import com.arjuntu90.translations.TranslationsScreen
 
@@ -92,7 +94,20 @@ fun BibleApp(
                 route = "${BibleScreen.Books.name}/{$TRANSLATION_ID}",
                 arguments = listOf(navArgument(TRANSLATION_ID) { type = NavType.StringType })
             ) {
-                BooksScreen({})
+                BooksScreen({ translation, bookId ->
+                    navController.navigate("${BibleScreen.Chapters.name}/${translation}/${bookId}")
+                })
+            }
+
+            composable(
+                route = "${BibleScreen.Chapters.name}/{$TRANSLATION_ID}/{$BOOK_ID}",
+                arguments = listOf(
+                    navArgument(TRANSLATION_ID) { type = NavType.StringType },
+                    navArgument(BOOK_ID) { type = NavType.StringType }
+                )
+            ) {
+                ChaptersScreen({ chapterId ->
+                })
             }
         }
     }

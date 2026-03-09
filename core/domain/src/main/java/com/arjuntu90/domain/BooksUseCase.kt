@@ -11,7 +11,7 @@ import com.arjuntu90.model.Result
 
 class BooksUseCase @Inject constructor(
     @Dispatcher(AppDispatchers.IO) ioDispatcher: CoroutineDispatcher,
-    @Dispatcher(AppDispatchers.DEFAULT) private val defaultDispatcher: CoroutineDispatcher,
+    @param:Dispatcher(AppDispatchers.DEFAULT) private val defaultDispatcher: CoroutineDispatcher,
     private val booksRepository: BooksRepository
 ) : UseCase<String, List<Book>>(ioDispatcher) {
     override suspend fun execute(parameters: String): List<Book> {

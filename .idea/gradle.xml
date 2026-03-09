@@ -19,6 +19,7 @@
             <option value="$PROJECT_DIR$/core/ui" />
             <option value="$PROJECT_DIR$/feature" />
             <option value="$PROJECT_DIR$/feature/books" />
+            <option value="$PROJECT_DIR$/feature/chapters" />
             <option value="$PROJECT_DIR$/feature/translations" />
           </set>
         </option>

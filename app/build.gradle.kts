@@ -75,4 +75,5 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":feature:books"))
     implementation(project(":feature:translations"))
+    implementation(project(":feature:chapters"))
 }

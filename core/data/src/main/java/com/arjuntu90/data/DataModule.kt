@@ -19,6 +19,9 @@ interface DataModule {
     fun bindsBooksRepository(defaultBooksRepository: DefaultBooksRepository): BooksRepository
 
     @Binds
+    fun bindsChaptersRepository(defaultChaptersRepository: DefaultChaptersRepository): ChaptersRepository
+
+    @Binds
     fun bindsVersesDataSource(
         retrofitBibleNetwork: RetrofitBibleNetwork
     ): BibleDataSource

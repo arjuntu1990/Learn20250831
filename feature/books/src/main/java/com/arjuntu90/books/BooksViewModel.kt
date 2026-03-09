@@ -30,8 +30,11 @@ class BooksViewModel @Inject constructor(
     private val _books = MutableLiveData<List<Book>>()
     val books: LiveData<List<Book>> = _books
 
+    internal lateinit var translationId: String
+
     init {
         savedStateHandle.get<String>(TRANSLATION_ID)?.let {
+            translationId = it
             getBooks(it)
         }
     }
