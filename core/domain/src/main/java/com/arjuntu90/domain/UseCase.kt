@@ -2,7 +2,7 @@ package com.arjuntu90.domain
 
 import com.arjuntu90.model.AppException
 import com.arjuntu90.model.AppInternalException
-import com.arjuntu90.model.UNKNOWN_ERROR
+import com.arjuntu90.model.ErrorCode
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import com.arjuntu90.model.Result
@@ -22,7 +22,7 @@ abstract class UseCase<in P, R>(private val coroutineDispatcher: CoroutineDispat
             Result.Error.NonRecoverableError(e)
         } catch (e: Exception) {
             Result.Error.NonRecoverableError(
-                AppException(e.message ?: UNKNOWN_ERROR)
+                AppException(e.message, ErrorCode.UNEXPECTED_ERROR.code)
             )
         }
     }

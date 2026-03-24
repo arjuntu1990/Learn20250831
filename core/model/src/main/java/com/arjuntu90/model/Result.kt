@@ -20,4 +20,4 @@ sealed class Result<out R> {
 }
 
 fun throwAppException(): Nothing =
-    throw AppException(UNKNOWN_ERROR)
+    throw AppException(null, ErrorCode.UNEXPECTED_ERROR.code)
